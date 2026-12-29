@@ -60,3 +60,11 @@ These titles look related but were **not** merged. Each is cross-referenced in t
 - On Original Losing Losers, "Commercial" had no position and is taken as A1. On Child of the Apocalypse, "Poledo (Unedited Collage)" is taken as 2-1.
 - "Cello" is counted as the last track of Wasted Pieces.
 - The Early 80s Core and Weed Forestin' releases weren't in the document, so they are not included. "Weed Forestin'" the song is included, from Original Losing Losers.
+
+## Web page
+
+`web/index.html` is a searchable page for the database. It has no other files and runs from the HTML alone. After changing `data/tracklists.json`, run both scripts to rebuild the database and the page:
+
+```bash
+python3 scripts/build_db.py && python3 scripts/build_page.py
+```

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lou Barlow song index</title>
+<meta name="claude:search" content="A searchable index of every song on eight Lou Barlow and Sentridoh home-recording releases, noting which songs appear on more than one release. Type to search titles, tap cassette-shaped buttons to filter by release, or switch to full tracklists. Styled like a photocopied cassette inlay with marker lettering; a discography browser or song finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f0eb,#141312);--ink:light-dark(#141312,#efece4);--soft:light-dark(#5d5a54,#a9a59c);
+--line:light-dark(#d6d2c8,#34322e);--card:light-dark(#fff,#1d1c1a);--shell:#141312;--shellInk:#efece4;
+--acc:#ff4d1f;--blue:light-dark(#2747c9,#8fa4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--shell);color:var(--shellInk);padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,36px)}
+h1{font:400 clamp(32px,6vw,52px)/1.05 "Permanent Marker",cursive;margin:0 0 10px}
+header p{margin:0;color:#c9c5bb;max-width:62ch}
+header b{color:var(--acc);font-weight:800}
+.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:24px}
+.tape{all:unset;cursor:pointer;display:block;background:#2a2826;border-radius:10px;padding:8px 8px 10px;box-shadow:inset 0 0 0 1px #3d3a36;transition:transform .15s}
+.tape:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tape:hover{transform:translateY(-2px)}
+.tape .lab{background:var(--c);color:#141312;border-radius:4px;padding:6px 8px 24px;min-height:78px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.tape .nm{font:400 15px/1.15 "Permanent Marker",cursive}
+.tape .ct{font-size:13px;font-weight:600}
+.tape .reels{display:flex;justify-content:center;gap:34px;margin-top:-14px}
+.tape .reels i{width:26px;height:26px;border-radius:50%;background:#141312;border:5px solid #e9e5dc;box-shadow:0 0 0 2px #141312}
+.tape.off{opacity:.38}
+.tape.off:hover{opacity:.7}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 260px;font:16px Archivo,sans-serif;height:46px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+#q:focus-visible,select:focus-visible,.seg button:focus-visible,label.chk:has(:focus-visible),.lnk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px Archivo,sans-serif;height:42px;padding:0 14px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label.chk{display:flex;align-items:center;gap:8px;height:46px;padding:0 4px;font-weight:600;cursor:pointer;border-radius:6px}
+label.chk input{width:20px;height:20px;accent-color:var(--acc)}
+select{font:600 15px Archivo,sans-serif;height:46px;padding:0 10px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+.lnk{font:600 15px Archivo,sans-serif;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0;min-height:30px}
+main{padding-top:18px;padding-bottom:64px}
+#count{color:var(--soft);margin:0 0 12px;font-size:15px}
+.song{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.song h3{margin:0;font:800 19px/1.25 Archivo,sans-serif}
+.multi{font:400 16px "Permanent Marker",cursive;color:var(--acc);white-space:nowrap;align-self:start}
+.apps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:3px 10px 3px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chip i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.chip em{font-style:normal;color:var(--soft)}
+.also{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rel header{background:var(--c);color:#141312;padding:12px 14px}
+.rel h2{margin:0;font:400 20px/1.15 "Permanent Marker",cursive}
+.rel header div{font-size:14px;font-weight:600}
+.rel header a{color:#141312}
+.rel ol{list-style:none;margin:0;padding:6px 0}
+.rel li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:6px 14px;font-size:15px}
+.rel li .p{color:var(--soft);font-variant-numeric:tabular-nums}
+.rel li.sh{background:light-dark(#fff1ec,#2a1a14)}
+.rel li .x{display:block;font-size:13px;color:var(--acc);font-weight:600}
+.rel li small{display:block;color:var(--soft);font-size:13px}
+mark{background:light-dark(#ffe066,#6b5a00);color:inherit;border-radius:2px}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:28px;color:var(--soft);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(prefers-reduced-motion:reduce){.tape{transition:none}.tape:hover{transform:none}}
+@media(max-width:600px){.seg button{padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Lou Barlow song index</h1>
+    <p id="sum">Every song on eight home-recording releases.</p>
+    <div class="tapes" id="tapes" role="group" aria-label="Filter by release"></div>
+  </div>
+</header>
+<div class="bar band">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search songs or releases" aria-label="Search songs or releases" autocomplete="off">
+    <div class="seg" role="group" aria-label="View">
+      <button id="vSongs" aria-pressed="true">Songs</button>
+      <button id="vLists" aria-pressed="false">Tracklists</button>
+    </div>
+    <label class="chk"><input id="multi" type="checkbox"> On 2+ releases</label>
+    <select id="sort" aria-label="Sort songs">
+      <option value="az">A to Z</option>
+      <option value="most">Most releases first</option>
+    </select>
+    <button class="lnk" id="reset" hidden>Clear filters</button>
+  </div>
+</div>
+<main class="band">
+  <div class="wrap">
+    <p id="count" aria-live="polite"></p>
+    <div id="out"></div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p>Tracks count as one song when their titles match, ignoring case, punctuation, a leading "The" and version tags like (Original), (Demo), (Live) or (Instrumental). Titles that only look related, like K-Sensa-My and K-Sensa-My II, stay separate and are listed under "See also".</p>
+    <p>Early 80s Core and Weed Forestin' aren't included yet.</p>
+  </div>
+</footer>
+<script id="data" type="application/json">{"releases":[{"title":"Lou B's Wasted Pieces '87 - '93","short":"Wasted Pieces","artist":"Lou B's Acoustic Sentridoh","url":"https://www.discogs.com/master/360086-Lou-Bs-Acoustic-Sentridoh-Lou-Bs-Wasted-Pieces-87-93","count":23},{"title":"Winning Losers (A Collection Of Home Recordings 89-93)","short":"Winning Losers","artist":"Louis Barlow's Acoustic Sentridoh","url":"https://www.discogs.com/master/211068-Louis-Barlows-Acoustic-Sentridoh-Winning-Losers-A-Collection-Of-Home-Recordings-89-93","count":10},{"title":"Germs","short":"Germs","artist":"Lou B's Sentridoh","url":"https://www.discogs.com/release/14799723-Lou-B-s-Sentridoh-Germs","count":12},{"title":"Demohs","short":"Demohs","artist":"Lou Barlow","url":"https://www.discogs.com/release/15834733-Lou-Barlow-Demohs-","count":15},{"title":"Last Of The Losers","short":"Last Of The Losers","artist":"Lou Barlow","url":"https://www.discogs.com/release/18056836-Lou-Barlow-Last-Of-The-Losers","count":17},{"title":"Original Losing Losers","short":"Original Losing Losers","artist":"Sentridoh","url":"https://www.discogs.com/release/433395-Sentridoh-The-Original-Losing-Losers-82-91","count":42},{"title":"Really Insane","short":"Really Insane","artist":"Sentridoh","url":"https://www.discogs.com/release/32371932-Sentridoh-Really-Insane","count":21},{"title":"Child of the Apocalypse","short":"Child of the Apocalypse","artist":null,"url":null,"count":22}],"songs":[{"title":"2 Years, 2 Days","releases":[3],"tracks":[{"r":3,"pos":"8","listed":"2 Years, 2 Days","dur":null,"feat":null,"n":8}],"related":[]},{"title":"A Completely Gifted Man","releases":[5],"tracks":[{"r":5,"pos":"C3","listed":"A Completely Gifted Man","dur":null,"feat":null,"n":23}],"related":[]},{"title":"Abandon","releases":[0],"tracks":[{"r":0,"pos":"9","listed":"Abandon","dur":null,"feat":null,"n":9}],"related":[]},{"title":"Action/Reward","releases":[2],"tracks":[{"r":2,"pos":"B6","listed":"Action/Reward","dur":null,"feat":null,"n":12}],"related":[]},{"title":"Afraid Of Babies","releases":[5,6],"tracks":[{"r":5,"pos":"A9","listed":"Afraid Of Babies","dur":null,"feat":null,"n":9},{"r":6,"pos":"A7","listed":"Afraid Of Babies","dur":null,"feat":null,"n":7}],"related":[]},{"title":"All that I could","releases":[2],"tracks":[{"r":2,"pos":"B3","listed":"All that I could","dur":null,"feat":null,"n":9}],"related":[]},{"title":"Antheneezal","releases":[5],"tracks":[{"r":5,"pos":"A6","listed":"Antheneezal","dur":null,"feat":null,"n":6}],"related":[]},{"title":"Bay City Baby","releases":[5],"tracks":[{"r":5,"pos":"B8","listed":"Bay City Baby","dur":null,"feat":null,"n":18}],"related":[]},{"title":"Be Nice Me","releases":[0],"tracks":[{"r":0,"pos":"4","listed":"Be Nice Me","dur":null,"feat":null,"n":4}],"related":[]},{"title":"Bells","releases":[6],"tracks":[{"r":6,"pos":"B9","listed":"Bells","dur":null,"feat":null,"n":19}],"related":["Raise The Bells"]},{"title":"Betcha Thought","releases":[4],"tracks":[{"r":4,"pos":"A10","listed":"Betcha Thought","dur":null,"feat":null,"n":10}],"related":[]},{"title":"Beyond The Barbwire","releases":[5],"tracks":[{"r":5,"pos":"C8","listed":"Beyond The Barbwire","dur":null,"feat":null,"n":28}],"related":[]},{"title":"Blind Dove","releases":[5],"tracks":[{"r":5,"pos":"B3","listed":"Blind Dove","dur":null,"feat":null,"n":13}],"related":[]},{"title":"Brand New Love","releases":[6,7],"tracks":[{"r":6,"pos":"A8","listed":"Brand New Love (strumental)","dur":null,"feat":null,"n":8},{"r":7,"pos":"2-18","listed":"Brand New Love (Instrumental)","dur":"1:16","feat":null,"n":18},{"r":7,"pos":"2-19","listed":"Brand New Love (Version 1)","dur":"2:31","feat":null,"n":19}],"related":[]},{"title":"Brand Of Skin","releases":[3],"tracks":[{"r":3,"pos":"12","listed":"Brand Of Skin","dur":null,"feat":null,"n":12}],"related":[]},{"title":"Breakdown Day","releases":[1],"tracks":[{"r":1,"pos":"4","listed":"Breakdown Day","dur":null,"feat":null,"n":4}],"related":[]},{"title":"Broken","releases":[7],"tracks":[{"r":7,"pos":"2-14","listed":"Broken (Drums And Vocal)","dur":"1:40","feat":null,"n":14}],"related":["Broken II"]},{"title":"Broken II","releases":[0],"tracks":[{"r":0,"pos":"3","listed":"Broken II","dur":null,"feat":null,"n":3}],"related":["Broken"]},{"title":"Brotherly Love","releases":[5],"tracks":[{"r":5,"pos":"A4","listed":"Brotherly Love","dur":null,"feat":null,"n":4}],"related":[]},{"title":"Brown Confessin'","releases":[0],"tracks":[{"r":0,"pos":"15","listed":"Brown Confessin'","dur":null,"feat":null,"n":15}],"related":[]},{"title":"Cause For Celebration","releases":[5],"tracks":[{"r":5,"pos":"A8","listed":"Cause For Celebration","dur":null,"feat":null,"n":8}],"related":[]},{"title":"Cello","releases":[0,6],"tracks":[{"r":0,"pos":"23","listed":"Cello","dur":null,"feat":null,"n":23},{"r":6,"pos":"B4","listed":"Cello","dur":null,"feat":null,"n":14}],"related":[]},{"title":"Chokechain","releases":[1,6],"tracks":[{"r":1,"pos":"2","listed":"Chokechain","dur":null,"feat":null,"n":2},{"r":6,"pos":"A4","listed":"Chokechain","dur":null,"feat":null,"n":4}],"related":[]},{"title":"Colix Jauntarah","releases":[5],"tracks":[{"r":5,"pos":"D6","listed":"Colix Jauntarah","dur":null,"feat":null,"n":35}],"related":[]},{"title":"Colorblind","releases":[3],"tracks":[{"r":3,"pos":"10","listed":"Colorblind","dur":null,"feat":null,"n":10}],"related":[]},{"title":"Columbus","releases":[5,7],"tracks":[{"r":5,"pos":"A2","listed":"Columbus","dur":null,"feat":null,"n":2},{"r":7,"pos":"2-9","listed":"Columbus (Vocals)","dur":"1:03","feat":null,"n":9}],"related":[]},{"title":"Commercial","releases":[5],"tracks":[{"r":5,"pos":"A1","listed":"Commercial","dur":null,"feat":null,"n":1}],"related":[]},{"title":"Conspiracy","releases":[0],"tracks":[{"r":0,"pos":"17","listed":"Conspiracy","dur":null,"feat":null,"n":17}],"related":[]},{"title":"Coolest Hurt","releases":[5],"tracks":[{"r":5,"pos":"D5","listed":"Coolest Hurt","dur":null,"feat":null,"n":34}],"related":[]},{"title":"Core vs. Radio","releases":[4],"tracks":[{"r":4,"pos":"A6","listed":"Core vs. Radio","dur":null,"feat":null,"n":6}],"related":[]},{"title":"Crackers And Coffee","releases":[1],"tracks":[{"r":1,"pos":"9","listed":"Crackers And Coffee","dur":null,"feat":null,"n":9}],"related":[]},{"title":"Creature Of Salt","releases":[3],"tracks":[{"r":3,"pos":"13","listed":"Creature Of Salt","dur":null,"feat":null,"n":13}],"related":[]},{"title":"Cult Of Personality Politician","releases":[4],"tracks":[{"r":4,"pos":"B3","listed":"Cult Of Personality Politician","dur":null,"feat":null,"n":13}],"related":[]},{"title":"Dragdown Memory","releases":[1],"tracks":[{"r":1,"pos":"6","listed":"Dragdown Memory","dur":null,"feat":null,"n":6}],"related":[]},{"title":"Dry County","releases":[4],"tracks":[{"r":4,"pos":"B1","listed":"Dry County","dur":null,"feat":null,"n":11}],"related":[]},{"title":"Easy","releases":[3],"tracks":[{"r":3,"pos":"14","listed":"Easy","dur":null,"feat":null,"n":14}],"related":[]},{"title":"End","releases":[6],"tracks":[{"r":6,"pos":"B11","listed":"End","dur":null,"feat":null,"n":21}],"related":[]},{"title":"Face Down","releases":[5],"tracks":[{"r":5,"pos":"B7","listed":"Face Down","dur":null,"feat":null,"n":17}],"related":[]},{"title":"Fanzine Politics","releases":[4],"tracks":[{"r":4,"pos":"B7","listed":"Fanzine Politics","dur":null,"feat":null,"n":17}],"related":[]},{"title":"Feverbleed","releases":[4],"tracks":[{"r":4,"pos":"B4","listed":"Feverbleed","dur":null,"feat":null,"n":14}],"related":[]},{"title":"Fleshy True","releases":[5],"tracks":[{"r":5,"pos":"C5","listed":"Fleshy True","dur":null,"feat":null,"n":25}],"related":[]},{"title":"Fun-pool","releases":[0],"tracks":[{"r":0,"pos":"18","listed":"Fun-pool","dur":null,"feat":null,"n":18}],"related":[]},{"title":"Fuse","releases":[3],"tracks":[{"r":3,"pos":"11","listed":"Fuse","dur":null,"feat":null,"n":11}],"related":[]},{"title":"Give Up","releases":[5],"tracks":[{"r":5,"pos":"C1","listed":"Give Up","dur":null,"feat":null,"n":21}],"related":[]},{"title":"Gloom Betray","releases":[4],"tracks":[{"r":4,"pos":"A5","listed":"Gloom Betray","dur":null,"feat":null,"n":5}],"related":[]},{"title":"God Told Me","releases":[3],"tracks":[{"r":3,"pos":"5","listed":"God Told Me","dur":null,"feat":null,"n":5}],"related":[]},{"title":"God Won't Let You Die","releases":[0],"tracks":[{"r":0,"pos":"7","listed":"God Won't Let You Die","dur":null,"feat":null,"n":7}],"related":[]},{"title":"Good Things, Proud Man","releases":[3],"tracks":[{"r":3,"pos":"7","listed":"Good Things, Proud Man","dur":null,"feat":null,"n":7}],"related":[]},{"title":"Gotta Gun","releases":[4],"tracks":[{"r":4,"pos":"A9","listed":"Gotta Gun","dur":null,"feat":null,"n":9}],"related":[]},{"title":"Growing","releases":[5],"tracks":[{"r":5,"pos":"B1","listed":"Growing","dur":null,"feat":null,"n":11}],"related":[]},{"title":"Heartness Crane","releases":[0,6],"tracks":[{"r":0,"pos":"21","listed":"Heartness Crane","dur":null,"feat":null,"n":21},{"r":6,"pos":"B6","listed":"Heartness Crane","dur":null,"feat":null,"n":16}],"related":[]},{"title":"High School","releases":[1,6],"tracks":[{"r":1,"pos":"10","listed":"High School","dur":null,"feat":null,"n":10},{"r":6,"pos":"A6","listed":"High School","dur":null,"feat":null,"n":6}],"related":[]},{"title":"High-D","releases":[4],"tracks":[{"r":4,"pos":"A3","listed":"High-D","dur":null,"feat":null,"n":3}],"related":[]},{"title":"HN","releases":[7],"tracks":[{"r":7,"pos":"2-21","listed":"HN (Complete)","dur":"16:54","feat":null,"n":21},{"r":7,"pos":"2-22","listed":"HN (Fast)","dur":"7:10","feat":null,"n":22}],"related":["HN 2"]},{"title":"HN 2","releases":[7],"tracks":[{"r":7,"pos":"2-17","listed":"HN 2","dur":"1:24","feat":null,"n":17}],"related":["HN"]},{"title":"I Believe In Fate","releases":[3,7],"tracks":[{"r":3,"pos":"2","listed":"I Believe In Fate","dur":null,"feat":null,"n":2},{"r":7,"pos":"2-5","listed":"I Believe In Fate (Original)","dur":"1:37","feat":null,"n":5}],"related":[]},{"title":"I Feel Good Inside About Me","releases":[5],"tracks":[{"r":5,"pos":"B4","listed":"I Feel Good Inside About Me","dur":null,"feat":null,"n":14}],"related":[]},{"title":"I Know Before","releases":[0],"tracks":[{"r":0,"pos":"11","listed":"I Know Before","dur":null,"feat":null,"n":11}],"related":[]},{"title":"I See You Running","releases":[5],"tracks":[{"r":5,"pos":"A5","listed":"I See You Running","dur":null,"feat":null,"n":5}],"related":[]},{"title":"I Will Be Lonely All My Life","releases":[5],"tracks":[{"r":5,"pos":"C6","listed":"I Will Be Lonely All My Life","dur":null,"feat":null,"n":26}],"related":[]},{"title":"I'm So Depressed","releases":[4],"tracks":[{"r":4,"pos":"A7","listed":"I’m So Depressed","dur":null,"feat":null,"n":7}],"related":[]},{"title":"Instrumental","releases":[7],"tracks":[{"r":7,"pos":"2-3","listed":"Instrumental","dur":"0:46","feat":null,"n":3}],"related":[]},{"title":"It Might Be","releases":[0],"tracks":[{"r":0,"pos":"12","listed":"It Might Be","dur":null,"feat":null,"n":12}],"related":[]},{"title":"It's So Hard","releases":[3,7],"tracks":[{"r":3,"pos":"3","listed":"It’s So Hard","dur":null,"feat":null,"n":3},{"r":7,"pos":"2-15","listed":"It's So Hard (Alternate)","dur":"1:41","feat":null,"n":15}],"related":[]},{"title":"K-Sensa-Ledo","releases":[3],"tracks":[{"r":3,"pos":"1","listed":"K-Sensa-Ledo","dur":null,"feat":null,"n":1}],"related":["K-sensa-my","K-Sensa-My II"]},{"title":"K-sensa-my","releases":[6],"tracks":[{"r":6,"pos":"A5","listed":"K-sensa-my","dur":null,"feat":null,"n":5}],"related":["K-Sensa-My II","K-Sensa-Ledo"]},{"title":"K-Sensa-My II","releases":[5],"tracks":[{"r":5,"pos":"A7","listed":"K-Sensa-My II","dur":null,"feat":null,"n":7}],"related":["K-sensa-my","K-Sensa-Ledo"]},{"title":"King Of The Dull Thump","releases":[5],"tracks":[{"r":5,"pos":"B10","listed":"King Of The Dull Thump","dur":null,"feat":null,"n":20}],"related":[]},{"title":"Lose","releases":[4],"tracks":[{"r":4,"pos":"A1","listed":"Lose (Original)","dur":null,"feat":null,"n":1}],"related":[]},{"title":"Losercore","releases":[6],"tracks":[{"r":6,"pos":"B3","listed":"Losercore","dur":null,"feat":null,"n":13}],"related":[]},{"title":"Loving Limbs","releases":[2],"tracks":[{"r":2,"pos":"B1","listed":"Loving Limbs","dur":null,"feat":null,"n":7}],"related":[]},{"title":"Meaningless Dead End","releases":[5],"tracks":[{"r":5,"pos":"D11","listed":"Meaningless Dead End","dur":null,"feat":null,"n":40}],"related":[]},{"title":"Mellow, Cool, And Painfully Aware","releases":[1],"tracks":[{"r":1,"pos":"8","listed":"Mellow, Cool, And Painfully Aware","dur":null,"feat":null,"n":8}],"related":[]},{"title":"Mojain Plane","releases":[5],"tracks":[{"r":5,"pos":"D10","listed":"Mojain Plane","dur":null,"feat":null,"n":39}],"related":[]},{"title":"Moodswing","releases":[3],"tracks":[{"r":3,"pos":"9","listed":"Moodswing","dur":null,"feat":null,"n":9}],"related":[]},{"title":"Morning Rain","releases":[5],"tracks":[{"r":5,"pos":"C2","listed":"Morning Rain","dur":null,"feat":"Abby Barlow","n":22}],"related":[]},{"title":"Mr. Genius Eyes","releases":[7],"tracks":[{"r":7,"pos":"2-8","listed":"Mr. Genius Eyes (Alternate)","dur":"1:46","feat":null,"n":8}],"related":[]},{"title":"My Head Really Hurts (Part 3)","releases":[0],"tracks":[{"r":0,"pos":"6","listed":"My Head Really Hurts (Part 3)","dur":null,"feat":null,"n":6}],"related":[]},{"title":"My Own Religion","releases":[7],"tracks":[{"r":7,"pos":"2-4","listed":"My Own Religion (Unlayered)","dur":"1:16","feat":null,"n":4}],"related":[]},{"title":"Never Jealous","releases":[7],"tracks":[{"r":7,"pos":"2-16","listed":"Never Jealous (Original)","dur":"1:56","feat":null,"n":16}],"related":[]},{"title":"Never Tried","releases":[0],"tracks":[{"r":0,"pos":"5","listed":"Never Tried","dur":null,"feat":null,"n":5}],"related":[]},{"title":"No Matter What","releases":[6],"tracks":[{"r":6,"pos":"B7","listed":"No Matter What","dur":null,"feat":null,"n":17}],"related":[]},{"title":"No telling","releases":[2],"tracks":[{"r":2,"pos":"B4","listed":"No telling","dur":null,"feat":null,"n":10}],"related":[]},{"title":"No Way At All","releases":[0],"tracks":[{"r":0,"pos":"10","listed":"No Way At All","dur":null,"feat":null,"n":10}],"related":[]},{"title":"Normal Way","releases":[5],"tracks":[{"r":5,"pos":"D8","listed":"Normal Way","dur":null,"feat":null,"n":37}],"related":[]},{"title":"Not Nice To Be Nice","releases":[1,6],"tracks":[{"r":1,"pos":"7","listed":"Not Nice To Be Nice","dur":null,"feat":null,"n":7},{"r":6,"pos":"B5","listed":"Not Nice To Be Nice","dur":null,"feat":null,"n":15}],"related":[]},{"title":"Nothing","releases":[5],"tracks":[{"r":5,"pos":"D3","listed":"Nothing","dur":null,"feat":null,"n":32}],"related":[]},{"title":"Nothing Lasts","releases":[0],"tracks":[{"r":0,"pos":"20","listed":"Nothing Lasts","dur":null,"feat":null,"n":20}],"related":[]},{"title":"Old Man","releases":[0],"tracks":[{"r":0,"pos":"13","listed":"Old Man","dur":null,"feat":null,"n":13}],"related":[]},{"title":"Old Wife Cried","releases":[5],"tracks":[{"r":5,"pos":"A10","listed":"Old Wife Cried","dur":null,"feat":null,"n":10}],"related":[]},{"title":"Only Losers","releases":[1],"tracks":[{"r":1,"pos":"3","listed":"Only Losers","dur":null,"feat":null,"n":3}],"related":[]},{"title":"Organ","releases":[0,6],"tracks":[{"r":0,"pos":"22","listed":"Organ","dur":null,"feat":null,"n":22},{"r":6,"pos":"B1","listed":"Organ","dur":null,"feat":null,"n":11}],"related":[]},{"title":"Pass The Gas","releases":[4],"tracks":[{"r":4,"pos":"B6","listed":"Pass The Gas","dur":null,"feat":null,"n":16}],"related":[]},{"title":"Perfect Excuse","releases":[5],"tracks":[{"r":5,"pos":"B5","listed":"Perfect Excuse","dur":null,"feat":null,"n":15}],"related":[]},{"title":"Pet Your Puppy","releases":[5],"tracks":[{"r":5,"pos":"B9","listed":"Pet Your Puppy","dur":null,"feat":null,"n":19}],"related":[]},{"title":"Poledo","releases":[7],"tracks":[{"r":7,"pos":"2-1","listed":"Poledo (Unedited Collage)","dur":"1:53","feat":null,"n":1},{"r":7,"pos":"2-2","listed":"Poledo (Unlayered)","dur":"1:33","feat":null,"n":2}],"related":[]},{"title":"Pooh Piece","releases":[0],"tracks":[{"r":0,"pos":"1","listed":"Pooh Piece","dur":null,"feat":null,"n":1}],"related":[]},{"title":"Purple And Green","releases":[5],"tracks":[{"r":5,"pos":"C9","listed":"Purple And Green","dur":null,"feat":"Abby Barlow","n":29}],"related":[]},{"title":"Put Your Foot Down","releases":[2],"tracks":[{"r":2,"pos":"A2","listed":"Put Your Foot Down","dur":null,"feat":null,"n":2}],"related":[]},{"title":"Raise The Bells","releases":[0],"tracks":[{"r":0,"pos":"16","listed":"Raise The Bells","dur":null,"feat":null,"n":16}],"related":["Bells"]},{"title":"Raise Your Head","releases":[0],"tracks":[{"r":0,"pos":"14","listed":"Raise Your Head","dur":null,"feat":null,"n":14}],"related":[]},{"title":"Really Insane","releases":[6],"tracks":[{"r":6,"pos":"A2","listed":"Really Insane","dur":null,"feat":null,"n":2}],"related":[]},{"title":"Rebel In The House Of Love","releases":[4],"tracks":[{"r":4,"pos":"B2","listed":"Rebel In The House Of Love","dur":null,"feat":null,"n":12}],"related":[]},{"title":"Reflux Destiny","releases":[4],"tracks":[{"r":4,"pos":"B5","listed":"Reflux Destiny","dur":null,"feat":null,"n":15}],"related":[]},{"title":"Revival","releases":[2],"tracks":[{"r":2,"pos":"A4","listed":"Revival","dur":null,"feat":null,"n":4}],"related":[]},{"title":"Rise Below Slowly","releases":[1],"tracks":[{"r":1,"pos":"5","listed":"Rise Below Slowly","dur":null,"feat":null,"n":5}],"related":[]},{"title":"Roaming Self","releases":[4],"tracks":[{"r":4,"pos":"A4","listed":"Roaming Self","dur":null,"feat":null,"n":4}],"related":[]},{"title":"Rumble And Squeak","releases":[7],"tracks":[{"r":7,"pos":"2-11","listed":"Rumble And Squeak","dur":"1:17","feat":null,"n":11}],"related":[]},{"title":"Run To You","releases":[6],"tracks":[{"r":6,"pos":"B2","listed":"Run To You (Bryan Adams)","dur":null,"feat":null,"n":12}],"related":[]},{"title":"Sacred Attention","releases":[4,7],"tracks":[{"r":4,"pos":"A2","listed":"Sacred Attention (Original)","dur":null,"feat":null,"n":2},{"r":7,"pos":"2-12","listed":"Sacred Attention (Original)","dur":"1:24","feat":null,"n":12},{"r":7,"pos":"2-13","listed":"Sacred Attention (Instrumental)","dur":"1:24","feat":null,"n":13}],"related":[]},{"title":"Saliva Drips","releases":[0],"tracks":[{"r":0,"pos":"8","listed":"Saliva Drips","dur":null,"feat":null,"n":8}],"related":[]},{"title":"Scars 4 Eyes","releases":[3],"tracks":[{"r":3,"pos":"6","listed":"Scars 4 Eyes","dur":null,"feat":null,"n":6}],"related":[]},{"title":"Sexual Confusion","releases":[7],"tracks":[{"r":7,"pos":"2-10","listed":"Sexual Confusion (Alternate)","dur":"1:54","feat":null,"n":10}],"related":[]},{"title":"Smuxek","releases":[5],"tracks":[{"r":5,"pos":"C4","listed":"Smuxek","dur":null,"feat":null,"n":24}],"related":[]},{"title":"Spoiled","releases":[6],"tracks":[{"r":6,"pos":"B10","listed":"Spoiled (Live)","dur":null,"feat":null,"n":20}],"related":[]},{"title":"Stiff To The Rythm","releases":[0],"tracks":[{"r":0,"pos":"2","listed":"Stiff To The Rythm","dur":null,"feat":null,"n":2}],"related":[]},{"title":"Strange Love","releases":[5,6],"tracks":[{"r":5,"pos":"B6","listed":"Strange Love","dur":null,"feat":null,"n":16},{"r":6,"pos":"A9","listed":"Strange Love","dur":null,"feat":null,"n":9}],"related":[]},{"title":"Stronger","releases":[1],"tracks":[{"r":1,"pos":"1","listed":"Stronger","dur":null,"feat":null,"n":1}],"related":[]},{"title":"Strumental17","releases":[2],"tracks":[{"r":2,"pos":"A6","listed":"Strumental17","dur":null,"feat":null,"n":6}],"related":[]},{"title":"Swingset","releases":[2],"tracks":[{"r":2,"pos":"B5","listed":"Swingset","dur":null,"feat":null,"n":11}],"related":[]},{"title":"Take An Aspirin II + I","releases":[5],"tracks":[{"r":5,"pos":"C7","listed":"Take An Aspirin II + I","dur":null,"feat":"Abby Barlow","n":27}],"related":[]},{"title":"Take My Hand","releases":[7],"tracks":[{"r":7,"pos":"2-6","listed":"Take My Hand (Noises)","dur":"0:47","feat":null,"n":6},{"r":7,"pos":"2-7","listed":"Take My Hand (Instrumental)","dur":"2:00","feat":null,"n":7}],"related":[]},{"title":"The Free Man","releases":[5,6],"tracks":[{"r":5,"pos":"D13","listed":"The Free Man","dur":null,"feat":null,"n":42},{"r":6,"pos":"A10","listed":"The Free Man","dur":null,"feat":null,"n":10}],"related":[]},{"title":"The Freed Pig","releases":[3,5],"tracks":[{"r":3,"pos":"4","listed":"The Freed Pig","dur":null,"feat":null,"n":4},{"r":5,"pos":"A3","listed":"Freed Pig","dur":null,"feat":null,"n":3}],"related":[]},{"title":"The Love Up Above","releases":[5],"tracks":[{"r":5,"pos":"B2","listed":"The Love Up Above","dur":null,"feat":null,"n":12}],"related":[]},{"title":"The Right","releases":[3],"tracks":[{"r":3,"pos":"15","listed":"The Right","dur":null,"feat":null,"n":15}],"related":[]},{"title":"Tried","releases":[2],"tracks":[{"r":2,"pos":"A5","listed":"Tried","dur":null,"feat":null,"n":5}],"related":[]},{"title":"Try To Get What You Want","releases":[5],"tracks":[{"r":5,"pos":"D2","listed":"Try To Get What You Want","dur":null,"feat":null,"n":31}],"related":[]},{"title":"Untitled","releases":[6],"tracks":[{"r":6,"pos":"A1","listed":"Untitled","dur":null,"feat":null,"n":1}],"related":["Untitled Stumental"]},{"title":"Untitled Stumental","releases":[6],"tracks":[{"r":6,"pos":"B8","listed":"Untitled Stumental","dur":null,"feat":null,"n":18}],"related":["Untitled"]},{"title":"Vampire","releases":[2],"tracks":[{"r":2,"pos":"B2","listed":"Vampire (Demo)","dur":null,"feat":null,"n":8}],"related":[]},{"title":"VJB","releases":[7],"tracks":[{"r":7,"pos":"2-20","listed":"VJB","dur":"5:02","feat":null,"n":20}],"related":[]},{"title":"Weed Forestin'","releases":[5],"tracks":[{"r":5,"pos":"D7","listed":"Weed Forestin'","dur":null,"feat":null,"n":36}],"related":[]},{"title":"Western Bound","releases":[4],"tracks":[{"r":4,"pos":"A8","listed":"Western Bound","dur":null,"feat":null,"n":8}],"related":[]},{"title":"Why We Swing","releases":[0],"tracks":[{"r":0,"pos":"19","listed":"Why We Swing","dur":null,"feat":null,"n":19}],"related":[]},{"title":"Winslow","releases":[5],"tracks":[{"r":5,"pos":"D1","listed":"Winslow","dur":null,"feat":null,"n":30}],"related":[]},{"title":"Wipe It Out","releases":[5],"tracks":[{"r":5,"pos":"D4","listed":"Wipe It Out","dur":null,"feat":null,"n":33}],"related":[]},{"title":"Wolf/Tiger","releases":[2],"tracks":[{"r":2,"pos":"A1","listed":"Wolf/Tiger","dur":null,"feat":null,"n":1}],"related":[]},{"title":"Wond In Will","releases":[5,6],"tracks":[{"r":5,"pos":"D12","listed":"Wond In Will","dur":null,"feat":null,"n":41},{"r":6,"pos":"A3","listed":"Wondinwill","dur":null,"feat":null,"n":3}],"related":[]},{"title":"You Fell Down The Stairs / Pink Twinkie","releases":[5],"tracks":[{"r":5,"pos":"D9","listed":"You Fell Down The Stairs / Pink Twinkie","dur":null,"feat":null,"n":38}],"related":[]},{"title":"You'll collide","releases":[2],"tracks":[{"r":2,"pos":"A3","listed":"You'll collide","dur":null,"feat":null,"n":3}],"related":[]}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const COLORS = ['#ff4d1f','#ffd23f','#7fd1e8','#f59ac0','#c9b6ff','#ffa94d','#b8e986','#e9e5dc'];
+const R = D.releases.map((r, i) => ({...r, c: COLORS[i % COLORS.length]}));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const multiCount = D.songs.filter(s => s.releases.length > 1).length;
+const trackCount = D.songs.reduce((n, s) => n + s.tracks.length, 0);
+$('sum').innerHTML = `<b>${D.songs.length} songs</b> on ${R.length} releases (${trackCount} tracks). <b>${multiCount}</b> turn up on more than one.`;
+
+const st = Object.assign({q: '', view: 'songs', multi: false, sort: 'az', off: []}, (() => { try { return JSON.parse(localStorage.getItem('lb-index') || '{}'); } catch { return {}; } })(), window.claude?.hot?.data || {});
+window.claude?.hot?.snapshot?.(() => st);
+const save = () => { try { localStorage.setItem('lb-index', JSON.stringify(st)); } catch {} };
+
+function hl(text, terms) {
+  let h = esc(text);
+  for (const t of terms) {
+    if (t.length < 2) continue;
+    const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    h = h.replace(re, '<mark>$1</mark>');
+  }
+  return h;
+}
+
+function tapes() {
+  $('tapes').innerHTML = R.map((r, i) => `<button class="tape${st.off.includes(i) ? ' off' : ''}" style="--c:${r.c}" data-i="${i}" aria-pressed="${!st.off.includes(i)}" title="${esc(r.title)}">
+    <div class="lab"><span class="nm">${esc(r.short)}</span><span class="ct">${r.count} tracks</span></div>
+    <div class="reels"><i></i><i></i></div></button>`).join('');
+}
+
+function matches(song, terms) {
+  if (!terms.length) return true;
+  const hay = norm([song.title, ...song.tracks.map(t => t.listed + ' ' + R[t.r].title)].join(' '));
+  return terms.every(t => hay.includes(t));
+}
+
+function render() {
+  const terms = norm(st.q).split(' ').filter(Boolean);
+  const on = i => !st.off.includes(i);
+  $('reset').hidden = !(st.q || st.multi || st.off.length);
+  $('vSongs').setAttribute('aria-pressed', st.view === 'songs');
+  $('vLists').setAttribute('aria-pressed', st.view === 'lists');
+  $('sort').hidden = st.view !== 'songs';
+  const raw = terms.map(t => t);
+  if (st.view === 'songs') {
+    let list = D.songs.filter(s => s.tracks.some(t => on(t.r)) && (!st.multi || s.releases.length > 1) && matches(s, terms));
+    if (st.sort === 'most') list = [...list].sort((a, b) => b.releases.length - a.releases.length || a.title.localeCompare(b.title));
+    $('count').textContent = `${list.length} of ${D.songs.length} songs`;
+    $('out').innerHTML = list.length ? list.map(s => `<div class="song">
+      <h3>${hl(s.title, raw)}</h3>${s.releases.length > 1 ? `<span class="multi">on ${s.releases.length} releases</span>` : '<span></span>'}
+      <div class="apps">${s.tracks.map(t => `<span class="chip" style="--c:${R[t.r].c}"><i></i>${esc(R[t.r].short)} <em>${esc(t.pos)}${t.listed !== s.title ? ' · ' + hl(t.listed, raw) : ''}${t.dur ? ' · ' + esc(t.dur) : ''}${t.feat ? ' · with ' + esc(t.feat) : ''}</em></span>`).join('')}</div>
+      ${s.related.length ? `<div class="also">See also: ${s.related.map(n => `<button class="lnk" data-q="${esc(n)}">${esc(n)}</button>`).join(', ')}</div>` : ''}
+    </div>`).join('') : '<p class="empty">No songs match. Try fewer words, or turn more releases back on.</p>';
+  } else {
+    const byRel = R.map(() => []);
+    for (const s of D.songs) for (const t of s.tracks) byRel[t.r].push({s, t});
+    let shown = 0;
+    const html = R.map((r, i) => {
+      if (!on(i)) return '';
+      const rows = byRel[i].sort((a, b) => a.t.n - b.t.n).filter(({s}) => (!st.multi || s.releases.length > 1) && matches(s, terms));
+      if (!rows.length) return '';
+      shown += rows.length;
+      return `<section class="rel" style="--c:${r.c}"><header><h2>${esc(r.title)}</h2><div>${esc(r.artist || '')}${r.url ? `${r.artist ? ' · ' : ''}<a href="${esc(r.url)}" target="_blank" rel="noopener">Discogs</a>` : ''}</div></header>
+        <ol>${rows.map(({s, t}) => {
+          const others = s.releases.filter(x => x !== i);
+          return `<li class="${others.length ? 'sh' : ''}"><span class="p">${esc(t.pos)}</span><span>${hl(t.listed, raw)}${t.dur ? ` <small>${esc(t.dur)}</small>` : ''}${t.feat ? `<small>with ${esc(t.feat)}</small>` : ''}${others.length ? `<span class="x">Also on ${others.map(x => esc(R[x].short)).join(', ')}</span>` : ''}</span></li>`;
+        }).join('')}</ol></section>`;
+    }).join('');
+    $('count').textContent = `${shown} of ${trackCount} tracks`;
+    $('out').innerHTML = shown ? `<div class="lists">${html}</div>` : '<p class="empty">No tracks match. Try fewer words, or turn more releases back on.</p>';
+  }
+  save();
+}
+
+$('q').value = st.q; $('multi').checked = st.multi; $('sort').value = st.sort;
+$('q').addEventListener('input', e => { st.q = e.target.value; render(); });
+$('multi').addEventListener('change', e => { st.multi = e.target.checked; render(); });
+$('sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
+$('vSongs').addEventListener('click', () => { st.view = 'songs'; render(); });
+$('vLists').addEventListener('click', () => { st.view = 'lists'; render(); });
+$('reset').addEventListener('click', () => { st.q = ''; st.multi = false; st.off = []; $('q').value = ''; $('multi').checked = false; tapes(); render(); });
+$('tapes').addEventListener('click', e => {
+  const b = e.target.closest('.tape'); if (!b) return;
+  const i = +b.dataset.i;
+  st.off = st.off.includes(i) ? st.off.filter(x => x !== i) : [...st.off, i];
+  if (st.off.length === R.length) st.off = [];
+  tapes(); render();
+});
+$('out').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  st.q = b.dataset.q; $('q').value = st.q; render(); $('q').focus();
+});
+tapes(); render();
+}
+</script>
+</body>
+</html>
